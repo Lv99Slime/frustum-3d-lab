@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="平截頭體實驗室" />
+  <title>7.3 平截頭體 3D 探究實驗室</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 100% Full-Bleed 3D Stage + Touch/Mouse Draw-to-Slice SVG Overlay -->
+  <div id="stage-wrap">
+    <div id="canvas-container"></div>
+    <svg id="slice-overlay" aria-hidden="true">
+      <rect width="100%" height="100%" fill="transparent" />
+      <line id="slice-guide-shadow" x1="0" y1="0" x2="0" y2="0" />
+      <line id="slice-guide-line" x1="0" y1="0" x2="0" y2="0" />
+      <circle id="slice-dot-start" cx="-50" cy="-50" r="6" />
+      <circle id="slice-dot-end" cx="-50" cy="-50" r="6" />
+    </svg>
+  </div>
+
+  <!-- Top Floating Navigation -->
+  <header class="top-hud">
+    <nav class="glass-pill stage-nav" id="stage-nav" aria-label="探究階段">
+      <button class="stage-btn active" data-stage="hook2">01 落刀定義</button>
+      <button class="stage-btn" data-stage="hook3">02 補頂推導</button>
+      <button class="stage-btn" data-stage="hook4">03 體積一刀切</button>
+      <button class="stage-btn" data-stage="sandbox">自由沙盒</button>
+    </nav>
+
+    <div class="glass-pill shape-pills" id="shape-nav" aria-label="立體選擇">
+      <button class="shape-btn active" data-shape="square">正四稜台</button>
+      <button class="shape-btn" data-shape="tri">正三稜台</button>
+      <button class="shape-btn" data-shape="hex">正六稜台</button>
+      <button class="shape-btn" data-shape="cone">圓台</button>
+      <button class="shape-btn" data-shape="vase" id="btn-shape-vase" style="display: none;">弧形花瓶（不規則）</button>
+      <button class="shape-btn" data-shape="compare" id="btn-shape-compare">平台 vs 圓台</button>
+    </div>
+  </header>
+
+  <!-- Top-Left Single Focused Inquiry Sheet (Content swaps cleanly per stage) -->
+  <section class="mission-sheet" id="mission-sheet"></section>
+
+  <!-- Bottom Floating Glass Control Dock (Controls adapt cleanly per stage) -->
+  <footer class="bottom-dock" id="bottom-dock"></footer>
+
+  <!-- Subtle Palette + Camera Preset Pill -->
+  <div class="glass-pill cam-cluster" style="align-items:center;padding:5px 8px;gap:6px;">
+    <div class="palette-bar" title="切換立體配色">
+      <button class="swatch-dot active" data-pal="glacier" style="background:#5b8fb9;" aria-label="冰川瓷藍"></button>
+      <button class="swatch-dot" data-pal="celadon" style="background:#579a87;" aria-label="青瓷翡翠"></button>
+      <button class="swatch-dot" data-pal="lavender" style="background:#7678ed;" aria-label="霧紫丁香"></button>
+    </div>
+    <span style="width:1px;height:14px;background:rgba(0,0,0,0.12);"></span>
+    <button class="shape-btn" data-cam="iso">立體</button>
+    <button class="shape-btn" data-cam="front">正視</button>
+    <button class="shape-btn" data-cam="top">俯視</button>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
